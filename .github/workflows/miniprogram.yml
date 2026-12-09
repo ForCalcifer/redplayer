@@ -1,0 +1,53 @@
+name: Build MiniProgram
+
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - 'LocalPlayer-MP/**'
+      - '.github/workflows/miniprogram.yml'
+  workflow_dispatch:
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build preview QR code
+        id: preview
+        uses: seepine/action-miniprogram-ci@v1
+        with:
+          mode: preview
+          project-path: ./LocalPlayer-MP
+          private-key: ${{ secrets.MP_PRIVATE_KEY }}
+          qrcode-format: image
+          qrcode-output-dest: ./preview-qrcode.png
+          version: 1.0.0
+          desc: '本地视频播放器'
+          robot: 1
+
+      - name: Upload code (development version)
+        uses: seepine/action-miniprogram-ci@v1
+        with:
+          mode: upload
+          project-path: ./LocalPlayer-MP
+          private-key: ${{ secrets.MP_PRIVATE_KEY }}
+          version: 1.0.0
+          desc: '本地视频播放器'
+          robot: 1
+
+      - name: Save QR code as artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: preview-qrcode
+          path: ./preview-qrcode.png
+          if-no-files-found: warn
+
+      - name: Summary
+        run: |
+          echo "### 小程序构建完成" >> $GITHUB_STEP_SUMMARY
+          echo "- AppID: ${{ steps.preview.outputs.appid }}" >> $GITHUB_STEP_SUMMARY
+          echo "- 版本: ${{ steps.preview.outputs.version }}" >> $GITHUB_STEP_SUMMARY
+          echo "- 预览二维码见 Artifacts（preview-qrcode）" >> $GITHUB_STEP_SUMMARY

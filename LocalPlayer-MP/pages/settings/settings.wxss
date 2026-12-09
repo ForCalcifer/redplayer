@@ -1,0 +1,20 @@
+.group {
+  margin: 32rpx 32rpx 0;
+  background: #1c1c1e;
+  border-radius: 16rpx;
+  overflow: hidden;
+}
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 108rpx;
+  padding: 20rpx 32rpx;
+}
+.label { font-size: 30rpx; }
+.hint { font-size: 22rpx; color: #8e8e93; margin-top: 8rpx; }
+.value { font-size: 28rpx; color: #8e8e93; }
+
+.about { margin: 48rpx 32rpx 0; }
+.about-title { font-size: 28rpx; color: #0a84ff; margin-bottom: 16rpx; }
+.about-text { font-size: 24rpx; color: #8e8e93; line-height: 1.8; }

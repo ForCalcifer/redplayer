@@ -1,0 +1,64 @@
+<view class="player-page">
+  <video
+    id="mainVideo"
+    class="video"
+    src="{{current.path}}"
+    object-fit="{{fit}}"
+    picture-in-picture-mode="both"
+    show-fullscreen-btn="{{false}}"
+    show-center-play-btn="{{false}}"
+    show-play-btn="{{false}}"
+    show-progress="{{false}}"
+    enable-progress-gesture="{{false}}"
+    controls="{{false}}"
+    bindtimeupdate="onTimeUpdate"
+    bindended="onEnded"
+    bindplay="onPlay"
+    bindpause="onPause"
+    binderror="onError"
+    bindloadedmetadata="onLoaded"
+  ></video>
+
+  <view class="topbar" wx:if="{{showUI}}">
+    <view class="topbtn" bindtap="onBack">‹</view>
+    <view class="title">{{current.name}}</view>
+    <view class="topbtn pip" bindtap="onPip">小窗</view>
+  </view>
+
+  <view class="center-play" wx:if="{{!playing && !pipActive}}" bindtap="togglePlay">
+    <view class="play-circle">▶</view>
+  </view>
+
+  <view class="controls" wx:if="{{showUI}}">
+    <view class="seek-row">
+      <text class="time">{{posText}}</text>
+      <slider
+        class="seek"
+        min="0"
+        max="{{duration}}"
+        value="{{position}}"
+        activeColor="#0a84ff"
+        block-color="#0a84ff"
+        block-size="14"
+        bindchanging="onSeeking"
+        bindchange="onSeek"
+      />
+      <text class="time">{{durText}}</text>
+    </view>
+
+    <view class="btn-row">
+      <view class="pbtn" bindtap="onPrev">‹‹</view>
+      <view class="pbtn main" bindtap="togglePlay">{{playing ? '❚❚' : '▶'}}</view>
+      <view class="pbtn" bindtap="onNext">››</view>
+      <view class="pbtn rate" bindtap="cycleRate">{{rate}}x</view>
+      <view class="pbtn fit" bindtap="cycleFit">{{fitLabel}}</view>
+      <view class="pbtn" bindtap="onFullscreen">⛶</view>
+    </view>
+
+    <view class="hint-row">
+      <text>点画面显示/隐藏控制栏 · 倍速 {{rate}}x · {{fitLabel}} · {{autoNext ? '连播开' : '连播关'}}</text>
+    </view>
+  </view>
+
+  <view class="tap-zone" bindtap="onTapScreen"></view>
+</view>

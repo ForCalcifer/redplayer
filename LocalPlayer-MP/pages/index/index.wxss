@@ -1,0 +1,53 @@
+.header { padding: 40rpx 32rpx 24rpx; }
+.title { font-size: 44rpx; font-weight: 600; }
+.subtitle { font-size: 24rpx; color: #8e8e93; margin-top: 8rpx; }
+
+.toolbar { display: flex; gap: 20rpx; padding: 0 32rpx 24rpx; }
+.import { flex: 1; }
+
+.tip { font-size: 22rpx; color: #8e8e93; padding: 0 32rpx 16rpx; line-height: 1.6; }
+
+.empty { padding: 160rpx 32rpx; text-align: center; }
+.empty-icon { font-size: 120rpx; color: #3a3a3c; }
+.empty-title { font-size: 32rpx; margin-top: 32rpx; }
+.empty-desc { font-size: 24rpx; color: #8e8e93; margin-top: 16rpx; line-height: 1.6; }
+
+.list { padding: 0 32rpx; }
+.item {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #1c1c1e;
+}
+.thumb {
+  width: 160rpx;
+  height: 100rpx;
+  border-radius: 12rpx;
+  overflow: hidden;
+  background: #1c1c1e;
+  position: relative;
+  flex-shrink: 0;
+}
+.thumb-img { width: 100%; height: 100%; }
+.thumb-ph {
+  width: 100%; height: 100%;
+  display: flex; align-items: center; justify-content: center;
+  color: #48484a; font-size: 40rpx;
+}
+.dur {
+  position: absolute; right: 8rpx; bottom: 8rpx;
+  background: rgba(0,0,0,.7); color: #fff;
+  font-size: 20rpx; padding: 2rpx 8rpx; border-radius: 6rpx;
+}
+.info { flex: 1; margin-left: 24rpx; min-width: 0; }
+.name {
+  font-size: 30rpx;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.meta { font-size: 22rpx; color: #8e8e93; margin-top: 10rpx; }
+.arrow { font-size: 44rpx; color: #48484a; margin-left: 16rpx; }
+
+.footnote {
+  font-size: 22rpx; color: #636366;
+  padding: 40rpx 32rpx 80rpx; line-height: 1.7;
+}

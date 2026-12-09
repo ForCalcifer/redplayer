@@ -1,0 +1,48 @@
+<view class="page">
+  <view class="header">
+    <view class="title">本地播放器</view>
+    <view class="subtitle">{{list.length}} 个视频 · 仅存于本机</view>
+  </view>
+
+  <view class="toolbar">
+    <button class="btn btn-primary import" bindtap="onImport">+ 导入视频</button>
+    <button class="btn" bindtap="onSettings">⚙ 设置</button>
+  </view>
+
+  <view class="tip" wx:if="{{list.length > 0}}">
+    点「导入视频」从相册选择 · 长按条目可删除 · 点击条目开始播放
+  </view>
+
+  <view class="empty" wx:if="{{list.length === 0}}">
+    <view class="empty-icon">▷</view>
+    <view class="empty-title">还没有视频</view>
+    <view class="empty-desc">从相册导入，支持 mp4 / mov / m4v / 3gp / m3u8</view>
+  </view>
+
+  <view class="list">
+    <view
+      class="item"
+      wx:for="{{list}}"
+      wx:key="id"
+      data-id="{{item.id}}"
+      bindtap="onPlay"
+      bindlongpress="onLongPress"
+    >
+      <view class="thumb">
+        <image wx:if="{{item.thumb}}" src="{{item.thumb}}" mode="aspectFill" class="thumb-img"></image>
+        <view wx:else class="thumb-ph">▶</view>
+        <view class="dur" wx:if="{{item.duration > 0}}">{{item.durationText}}</view>
+      </view>
+      <view class="info">
+        <view class="name">{{item.name}}</view>
+        <view class="meta">{{item.sizeText}} · {{item.timeText}}</view>
+      </view>
+      <view class="arrow">›</view>
+    </view>
+  </view>
+
+  <view class="footnote">
+    格式说明：小程序仅能播放微信支持的格式（iOS：mp4/mov/m4v/3gp/avi/m3u8）。
+    MKV/FLV/TS 等需先转码为 mp4，否则无法播放。
+  </view>
+</view>

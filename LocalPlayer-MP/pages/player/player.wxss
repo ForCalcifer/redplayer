@@ -1,0 +1,108 @@
+.player-page {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  background: #000;
+  overflow: hidden;
+}
+
+.video {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100vw;
+  height: 100vh;
+}
+
+.topbar {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  display: flex;
+  align-items: center;
+  padding: calc(env(safe-area-inset-top) + 24rpx) 32rpx 24rpx;
+  background: linear-gradient(to bottom, rgba(0,0,0,.6), transparent);
+  z-index: 10;
+}
+.topbtn {
+  width: 72rpx; height: 72rpx;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 56rpx; color: #fff;
+}
+.topbtn.pip {
+  width: auto; padding: 0 20rpx;
+  font-size: 26rpx;
+  border: 1rpx solid rgba(255,255,255,.4);
+  border-radius: 32rpx;
+  height: 56rpx;
+}
+.title {
+  flex: 1;
+  font-size: 28rpx;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 0 16rpx;
+}
+
+.center-play {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 8;
+}
+.play-circle {
+  width: 128rpx; height: 128rpx;
+  border-radius: 50%;
+  background: rgba(0,0,0,.5);
+  border: 2rpx solid rgba(255,255,255,.6);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 52rpx;
+  padding-left: 8rpx;
+}
+
+.controls {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  padding: 60rpx 32rpx calc(env(safe-area-inset-bottom) + 32rpx);
+  background: linear-gradient(to top, rgba(0,0,0,.8), transparent);
+  z-index: 10;
+}
+.seek-row { display: flex; align-items: center; gap: 16rpx; }
+.time { font-size: 22rpx; color: #fff; width: 88rpx; text-align: center; font-variant-numeric: tabular-nums; }
+.seek { flex: 1; }
+
+.btn-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 24rpx;
+}
+.pbtn {
+  min-width: 72rpx;
+  height: 72rpx;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 36rpx;
+  color: #fff;
+  padding: 0 8rpx;
+}
+.pbtn.main { font-size: 40rpx; }
+.pbtn.rate, .pbtn.fit {
+  font-size: 24rpx;
+  min-width: 96rpx;
+  border: 1rpx solid rgba(255,255,255,.35);
+  border-radius: 28rpx;
+}
+
+.hint-row {
+  margin-top: 20rpx;
+  text-align: center;
+  font-size: 20rpx;
+  color: rgba(255,255,255,.55);
+}
+
+.tap-zone {
+  position: absolute;
+  top: 25%; left: 0; right: 0;
+  height: 50%;
+  z-index: 5;
+}

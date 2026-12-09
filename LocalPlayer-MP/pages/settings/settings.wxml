@@ -1,0 +1,49 @@
+<view class="page">
+  <view class="group">
+    <view class="row">
+      <view class="label">默认倍速</view>
+      <picker range="{{rates}}" value="{{rateIndex}}" bindchange="onRate">
+        <view class="value">{{settings.rate}}x ›</view>
+      </picker>
+    </view>
+    <view class="divider"></view>
+    <view class="row">
+      <view class="label">默认画面比例</view>
+      <picker range="{{fitLabels}}" value="{{fitIndex}}" bindchange="onFit">
+        <view class="value">{{fitLabel}} ›</view>
+      </picker>
+    </view>
+  </view>
+
+  <view class="group">
+    <view class="row">
+      <view class="label">自动连续播放
+        <view class="hint">播完自动播放下一个</view>
+      </view>
+      <switch checked="{{settings.autoNext}}" bindchange="onAutoNext" color="#0a84ff" />
+    </view>
+    <view class="divider"></view>
+    <view class="row">
+      <view class="label">列表循环
+        <view class="hint">播完最后一个回到开头</view>
+      </view>
+      <switch checked="{{settings.loop}}" bindchange="onLoop" color="#0a84ff" />
+    </view>
+  </view>
+
+  <view class="about">
+    <view class="about-title">关于画中画</view>
+    <view class="about-text">
+      在播放器按「小窗」按钮，或播放时把小程序切到后台，视频会缩成悬浮小窗继续播放。
+      小窗支持播放/暂停与关闭，但声音会与微信内其他内容共用通道，无法做到与其他 App 完全独立混音——这是微信平台的限制，小程序层面无法突破。
+    </view>
+  </view>
+
+  <view class="about">
+    <view class="about-title">关于格式</view>
+    <view class="about-text">
+      微信 video 组件在 iOS 支持 mp4、mov、m4v、3gp、avi、m3u8；Android 支持 mp4、3gp、m3u8、webm。
+      其他格式（mkv、flv、ts、rmvb 等）需要先转码成 mp4 才能导入播放。
+    </view>
+  </view>
+</view>
