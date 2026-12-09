@@ -79,16 +79,30 @@ iOS 的系统画中画只接受系统播放器（AVPlayer）的画面，而 VLCK
 - 把 `LocalPlayer.ipa` 传进手机「文件」App（AirDrop / 网盘 / 数据线都行）。
 - 手机先完整备份一次，侧载出错可回滚。
 
-**安装 SideStore（两条路，任选）**
+**推荐方案：siboot（a-Shell mini）—— 纯手机、免电脑、直接装 IPA**
 
-- **路线 1 · 纯手机（iOS 27 免电脑，推荐）**：
-  - ⚠️ 注意：`sidestore.io` 现在打开是 App 展示墙，**装不了 SideStore**。正确入口是 **https://sideinstaller.net/**（唯一官方；`sideinstaller.com` 是假冒站，可能有恶意软件，别用）。
-  - 前提：设置 → 隐私与安全性 → 打开**开发者模式**（重启后再确认一次）；App Store 装 **LocalDevVPN**。
-  - 手机 Safari 打开 sideinstaller.net → 在证书列表选一个剩余天数多的点 Install → 设置 → 通用 → VPN与设备管理 → **信任**该证书。
-  - 打开 SideInstaller → 连上 LocalDevVPN → 登录**备用 Apple ID**（不要用主力号，也别用台湾区号）→ 点 **Install SideStore** → 等它装完。
-  - 装好后打开 SideStore，按提示装它的 VPN 描述文件、登录同一个备用 Apple ID、手动刷新一次。
-  - 登录报 503 是 Apple 服务器临时抽风，换网络或稍后重试。
-- **路线 2 · 电脑首装（更稳，推荐先走这条）**：如果路线 1 装不上，用这台 Windows 电脑 + iLoader（https://github.com/nab138/iloader/releases ）或 SideStore 官方安装器，数据线连手机装一次 SideStore。**只需电脑这一次**，之后续签全在手机。
+> siboot 官方（https://github.com/FrizzleM/siboot ）2026-11 底更新：**Open Minis 版已弃用（Discontinued）**，唯一推荐 **a-Shell / a-Shell mini 版**。旧教程的 Open Minis + `wget .../minis/install.sh` 会卡在「开发者模式找不到 + 配对超时」，别再用。
+> ⚠️ 只从官方仓库 `FrizzleM/siboot` 复制命令——siboot 要你输 Apple ID 密码，任何第三方站点/网盘改过地址的脚本都可能盗号。
+
+1. App Store 装 **a-Shell mini**（免费，别用 Open Minis）。
+2. **关掉你自己的翻墙 VPN**（iOS 同时只能一条 VPN），打开 **LocalDevVPN** 点连接。
+3. 打开 a-Shell mini，粘贴官方命令回车（国内访问不了 GitHub 会自动回退 jsDelivr 镜像）：
+
+   ```
+   curl -fsSL https://raw.githubusercontent.com/FrizzleM/siboot/main/ashell/install.sh | sh
+   ```
+
+4. 弹「允许本地网络」→ 允许。siboot 页面打开后，点 **Install** 标签 → 选 **Any IPA / 从文件选 IPA** → 选中传进「文件」App 的 `LocalPlayer.ipa` → **Install** → 提示配对时点 **Start pairing**。
+5. 会弹出一个画中画/wav 播放器（显示 6 位配对码，并保活 siboot）——**全程别关**。
+6. 切到 **设置 → 隐私与安全性 → 滑到最底部**：siboot 等待配对时「**开发者模式**」入口会出现 → 打开 → **重启** → 重启和进锁屏各输一次密码，弹窗选「开启」。
+7. 重启后回 **设置 → 隐私与安全性 → 开发者模式 → 最底部**，点「**配对设备 / Pair with siboot**」→ 输锁屏密码 → 输画中画上的 6 位码。配对成功后回 a-Shell mini，siboot 自动继续。
+8. 提示登录时输**备用 Apple ID**（别用主力号，也别用台湾区号），等进度条走完。
+9. 设置 → 通用 → VPN与设备管理 → **信任**该证书。桌面出现「本地播放器」即完成。
+10. 登录报 503 是 Apple 服务器临时抽风，换网络或稍后重试。
+
+**续签**：回 a-Shell mini 敲 `siboot`，在 **My apps** 里点 Refresh（7 天一次）。配对文件已在首次配对时生成，之后无需电脑。
+
+**备选 · 电脑首装**：若纯手机路线实在装不上，用这台 Windows + iLoader（https://github.com/nab138/iloader/releases ）数据线装一次 SideStore，之后续签全在手机。这需要你在电脑前操作。
 
 **首次配置（三条都要做，漏了会闪退）**
 1. 设置 → 通用 → **VPN 与设备管理** → 找到签名用的开发者证书 → **信任**。
@@ -97,9 +111,8 @@ iOS 的系统画中画只接受系统播放器（AVPlayer）的画面，而 VLCK
    - 若 SideStore 需要配对文件（pairing file）：在电脑上用 **Jitterbugpair** 生成后导入 SideStore，之后即可脱离电脑自签。
 
 **装我们的播放器**
-1. 在「文件」App 里找到 `LocalPlayer.ipa` → 共享 → 用 SideStore 打开（或在 SideStore 里点 `+` 选这个 IPA）。
-2. SideStore 用你的免费账号签名并安装 → 主屏出现「本地播放器」。
-3. 打开就能用。
+- 走上面的 siboot 方案：第 4 步已直接选 `LocalPlayer.ipa` 签名安装，装完即可用。
+- 若走 SideStore 备选：在「文件」App 找到 `LocalPlayer.ipa` → 共享 → 用 SideStore 打开（或 SideStore 里点 `+` 选它）→ 签名安装。
 
 **续签（7 天一次）**
 - 免费证书 7 天到期。到期前：连 Wi-Fi、解锁屏幕，回 SideStore 点 **Refresh** 刷新。
